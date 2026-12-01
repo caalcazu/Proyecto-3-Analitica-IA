@@ -80,6 +80,8 @@ if uploaded:
     pregunta = st.text_area('Pregunte al asistente sobre el EDA')
     if api_key and st.button('Consultar IA'):
         contexto = res.head(500).to_csv(index=False)
-        respuesta = llm('Contexto:' + contexto + '
-Pregunta:' + pregunta)
+        respuesta = llm(
+            'Contexto: ' + contexto +
+            '\nPregunta: ' + pregunta
+        )    
         st.markdown(respuesta)
